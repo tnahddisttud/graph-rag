@@ -1,0 +1,14 @@
+name: s07-graph
+
+services:
+  neo4j:
+    image: neo4j:5-community        # the graph database
+    ports:
+      - "7474:7474"                 # the Neo4j Browser, to see the graph
+      - "7687:7687"                 # where Python connects
+    environment:
+      NEO4J_AUTH: neo4j/bakeyourtrip
+    healthcheck:                    # lets Docker tell us when Neo4j is ready
+      test: ["CMD-SHELL", "cypher-shell -u neo4j -p bakeyourtrip 'RETURN 1'"]
+      interval: 5s
+      retries: 30
